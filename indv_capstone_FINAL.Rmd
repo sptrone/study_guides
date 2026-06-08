@@ -1,0 +1,486 @@
+---
+title: "individual capstone"
+output: html_document
+date: "2026-05-29"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+Files (5 points possible)
+The appropriate files are submitted in the correct formats: a report in both PDF and Rmd format and an R script in R format. The PDF version of the report should be knit from your Rmd file, and the R script should contain all of the code and comments for your project.
+
+0 points: No files provided OR the project appears to violate the terms of the edX Honor Code
+3 points: At least one file is missing and/or not in the correct format
+5 points: All 3 files were submitted in the requested formats
+Report (25 points possible)
+The report documents the analysis and presents the findings, along with supporting statistics and figures. In order to demonstrate your understanding of course material, please provide thorough explanation or justification for various steps of your project, such as why a specific train/test split (e.g. 50/50 vs 90/10) or algorithm was used. The report must be written in English and uploaded. The report should assume that the reader is not familiar with the project or the dataset. The report must include at least the following sections:
+
+An introduction/overview/executive summary section that describes the dataset and variables, and summarizes the goal of the project and key steps that were performed.
+A methods/analysis section that explains the process and techniques used, including data cleaning, data exploration and visualization, any insights gained, and your modeling approach. At least two different models or algorithms must be used, with at least one being more advanced than linear or logistic regression for prediction problems.
+A results section that presents the modeling results and discusses the model performance.
+A conclusion section that gives a brief summary of the report, its potential impact, its limitations, and future work.
+A references section that lists sources for datasets and/or other resources used, if applicable.
+0 points: The report is either not uploaded or contains very minimal information AND/OR the report is not written in English AND/OR the report appears to violate the terms of the edX Honor Code.
+5 points: One or more required sections of the report are missing.
+10 points: The report includes all required sections, but the report is significantly difficult to follow or missing significant supporting detail in multiple sections.
+15 points: The report includes all required sections, but the report has flaws: it is difficult to follow and/or missing supporting detail in one section and/or has minor flaws in multiple sections and/or does not demonstrate mastery of the content.
+15 points: The report is otherwise fine, but the project is a variation on the MovieLens project.
+20 points: The report includes all required sections and is easy to follow, but with minor flaws in one section.
+25 points: The report includes all required sections, is easy to follow with good supporting detail throughout, and is insightful and innovative.
+Code (20 points)
+The code in the R script should run without errors and should be well-commented and easy to follow. It should also use relative file paths and automatically install missing packages. The dataset you use should either be automatically downloaded by your code or provided in your GitHub repo along with the rest of your files (Rmd, PDF, R). If your dataset is provided as a zip file in GitHub, your code should automatically unzip and load it. The R script should contain all of the code and comments for your project.
+
+0 points: Code has major errors that cause it to not run and/or produces many errors and/or code appears to violate the terms of the edX Honor Code.
+5 points: Code runs but does not produce output consistent with what is presented in the report and/or there is overtraining (the test set is used for training steps).
+10 points: Code runs but is difficult to follow and/or may not produce output entirely consistent with what is presented in the report.
+10 points: Code is otherwise fine but the project is a variation on the MovieLens project.
+15 points: Code runs, can be followed, is at least mostly consistent with the report, but is lacking (sufficient) comments and explanation OR uses absolute paths instead of relative paths OR does not automatically install missing packages External link OR does not provide easy access to the dataset (either via automatic download or inclusion in a GitHub repository). Code with minor flaws that require small modifications (such as commenting out an inappropriately included line of text) to run may also be awarded this grade.
+20 points: Code runs easily, is easy to follow, is consistent with the report, and is well-commented. All file paths are relative and missing packages are automatically installed External link with if(!require) statements.
+Have a question about the choose your own project? Want to bounce some ideas for an analysis to do or a dataset to pick off someone else? Need some feedback on the best approach to take or some troubleshooting for a snippet of your code? You can ask your questions here!
+
+You are encouraged to discuss general approaches to your project. It is okay to post small snippets of code if you're having trouble getting a particular piece of code to run. However, you may not post your entire R script for the project.
+
+What is the goal of your project? Why is this project important to do and why should people care about it?
+Have clear report sections/headings.
+Give enough background about the subject matter and dataset for people to understand. I recommend having a list or table of the dataset variables and their definitions.
+It's not enough to just show code and output without any text explanations (or with only minimal code comments). Explain any insights gained and your thought process throughout.
+Why did you choose to take X approach to handle Y task/issue? What are the pros and cons of it? What alternatives exist?
+Graders do not have the opportunity to discuss your project with you, and can only use what you provide in your report. I recommend providing more detail and explanations than risk providing too little and being penalized.
+Consider hiding some code chunks or messages, as some are not helpful and make the report unnecessarily long. Examples include the messages from loading packages or the code to generate plots.
+Make sure long lines of code are not cutoff in the PDF.
+Readers should not have to go back and forth between your PDF report and the Rmd/R files to understand what is happening and why.
+Remember that data science is not just about technical skills but also how you communicate and present that information.
+Be mindful of data leakage. Do not use information from the outcome, the test set, or the future when processing your data and training your models. Check that the variables you want to use are actually available at the time of prediction for your use case. Some values are only known after the event happens and thus shouldn't be used.
+Your code should not use any absolute file paths on your local machine.
+It can be nice to have a baseline to compare your models to, such as randomly guessing, the mean value from the training set, or a simple rule based system based on domain knowledge/EDA.
+It is recommended to start with simple models before moving onto more complex ones.
+Sometimes simplicity, interpretability, and operational considerations (training time, costs, etc.) are equally or more important than pure performance.
+What metric(s) did you choose and why? What does the metric mean in the context of your project (e.g. what does a RMSE of 5 mean, and can that be considered good or bad)? Does your model perform better/worse on certain subgroups? For classification projects, is the "cost" of a false positive vs false negative the same? What if you adjusted the decision threshold (not using the default of 0.5)?
+It can be nice to have a table of your models and their metrics at the end of your modeling section so the results are together in one place for easy comparison.
+What kind of impact or value can this project bring (e.g. increase revenue, decrease costs, save time, improve user/customer satisfaction, etc.)?
+What would you do differently or add onto your project if you had more or better data, more time, more computational power, etc.?
+
+
+
+
+
+Introduction
+
+An introduction/overview/executive summary section that describes the dataset and variables, and summarizes the goal of the project and key steps that were performed.
+In 2022, the Massachusetts Department of Environmental Protection sampled for PFAS in freshwater and fish tissue in Massachusetts. They analyzed 66 surface water samples and 242 fish tissue composite samples (which were comprised of 948 fish). They tested for 40 different PFAS analytes.
+
+66 surface water and 242 fish tissue composite samples (comprised of 948 fish) were analyzed for 40 PFAS. 
+DEP published a MassDEP Final Report on PFAS Concentrations in Surface Water and Fish Tissue at Selected Rivers and Lakes in Massachusetts, but this capstone is going to examine the data in a different way. We will only examine the fish tissue data, and we will build a machine learning algorithim to ...
+
+
+Here is a table of the relevant variables we will use for analysis.
+Analyte/Abbrv
+Result (ignore this)
+MDL
+RDL
+Matrix
+CollectDate
+Result_Num
+Waterbody	
+SiteID	(note this is same as waterbody)
+Sampling Location Lat	
+Sampling Location Long
+QC sample
+sample type
+Species (for fish)
+Fish Avg Length (mm)	
+Fish Avg Weight (g)
+
+#project goal
+
+#Key steps
+
+#make train and test sets-think about how to splice data
+
+```{r}
+library(readxl)
+
+pfas_file <- "2022_pfas_in_fish_project_data.xlsx"
+
+download.file(
+  url = "https://www.mass.gov/doc/2022-pfas-in-fish-project-data/download",
+  destfile = pfas_file,
+  mode = "wb",
+  method = "libcurl"
+)
+
+# Read the second sheet/tab
+FT_Data <- read_excel(pfas_file, sheet = 2)
+
+head(FT_Data)
+
+W_Data <- read_excel(pfas_file, sheet = 4)
+
+head(W_Data)
+
+#note that there are blanks, but readxl kind of deals with that. Use na.rm=true
+```
+
+
+
+
+```{r}
+
+#Since we are downloading these data right from mass.gov website, we are going to make some edits to the dataset to suit our purposes
+class(FT_Data$Result_Num)
+#treat Result as a number
+
+#think about how to display <MDL
+data <- FT_Data %>%
+  mutate(
+    Result = as.numeric(ifelse(Result == "<MDL", MDL, Result))
+  )
+
+data
+
+head(FT_Data)
+
+#make a detects data frame by deleting the stuff mutated out before
+
+
+#deal with blanks
+sum(is.na(pfas_data))
+#always use na.rm= TRUE
+#note that certain columns have no blanks, like analyte, reslt, collect date,waterbody
+```
+
+
+```{r}
+#looking at data in excel, we know there were 242 individual fish caught
+# how can we confirm that in R?
+Total_fish<- FT_Data %>% summarise(
+  n_distinct(`LabSNum`)) %>% pull()
+Total_fish #242
+
+#does this match with excel? Yes!
+Total_analytes<- FT_Data %>% summarise(
+  n_distinct(`Analyte/Characteristic`)) %>% pull()
+Total_analytes #40
+
+#how many sites were tested?
+Total_sites <- FT_Data %>% summarise(
+  n_distinct(`Waterbody`)) %>% pull()
+Total_sites #47
+
+Total_fish_species<- FT_Data %>% summarise(
+  n_distinct(`Species (for fish)`)) %>% pull()
+Total_fish_species #16
+
+#calc mean, median, IQR for?
+FT_Data <- FT_Data %>%
+mutate(original_MDL = MDL, MDL = as.numeric(MDL))
+class(Total_sites)
+class(FT_Data$MDL)
+mean(FT_Data$MDL)
+
+#more specific summary stats
+
+##can now convert columns to numeric, filter/group by water body /fish species/
+#pfas analyte, then summarize and pull
+# needs to pull result if result is not <MDL, otherwise pull MDL 
+# from there can map 
+
+v1_3_3_FTCA <- FT_Data%>%
+  filter(`Analyte/Characteristic`=="3:3 FTCA")%>%
+  mutate(original_MDL = MDL, MDL = as.numeric(MDL))
+
+
+
+```
+
+
+```
+```{r}
+
+####FROM MAP.R
+site_summary <- FT_Data %>%
+##EDIT REST
+#mutate so value of result is pulled from result_num
+#if the value of the result column is na -then extract the MDL from MDL column
+#later, also group by  WaterBody or site ID -depending on what is the easier variable type to work with
+
+
+  mutate(SiteID = substr(SAMPLENAME, 1, 2)) %>% 
+  mutate(SiteID = ifelse(SAMPLENAME=="S10_SW_01", "S10",SiteID))%>% 
+  mutate(SiteID = ifelse(SAMPLENAME=="N10_SW_01", "N4",SiteID))%>% 
+  group_by(`Site Name`) %>%
+  summarise(any_detection = any(Result > 0, na.rm = TRUE),
+            Longitude = first(Longitude),
+            Latitude = first(Latitude),
+            SiteID = first(SiteID),
+            .groups = "drop")
+#keep samples assigned to site
+
+#
+```
+
+search #### PFAS in Surface Water by Waterbody in utah data to get helpful code for this map
+
+
+
+
+##Methods
+EDA
+#We are going to clean the data, by making a data frame where for non-detects, the MDL is used
+#Now we are going to make a data frame of just detects
+```{r}
+library(dplyr)
+library(ggplot2)
+
+FT_detects <- FT_Data %>%
+  mutate(Result_num = suppressWarnings(as.numeric(Result))) %>%
+  filter(!is.na(Result_num))
+
+ggplot(df_numeric, aes(x = `Analyte/Abbrv`, y = Result_num)) +
+  geom_col()
+
+nrow(df_numeric)
+```
+
+#Now we will conduct data exploration and visualization
+```{r}
+#We are going to make a scatterplot of average fish weight and Total PFAS (sum of all PFAS per sample)
+# Make sure only numeric results are kept
+fish_pfas <- FT_detects %>%
+  mutate(Result_num = suppressWarnings(as.numeric(Result))) %>%
+  filter(!is.na(Result_num))
+
+# Determine Total PFAS for each composite sample
+composite_totals <- fish_pfas %>%
+  group_by(FieldSampNum, `Fish Avg Weight (g)`) %>%
+  summarize(
+    TotalPFAS = sum(Result_num, na.rm = TRUE),
+    .groups = "drop"
+  )
+ggplot(composite_totals,
+       aes(x = `Fish Avg Weight (g)`, y = TotalPFAS)) +
+  geom_point(size = 3, alpha = 0.8) +
+ #add a trend line
+   geom_smooth(method = "lm", se = TRUE, color = "blue") +
+  scale_y_log10() +
+  labs(
+    title = "Total PFAS vs Average Fish Weight",
+    x = "Average Fish Weight (g)",
+    y = "Total PFAS (ng/g, log scale)")
+```
+
+Clean data
+Wilcoxon rank-sum test comparing Total PFAS between male- and female-dominated composite fish samples. ###FIX ANNOTATIONS
+```{r}
+library(dplyr)
+library(ggplot2)
+library(broom)
+
+# -----------------------------
+# 1. Create Composite Sex FIRST (fish-level metadata → sample-level)
+# -----------------------------
+df2 <- fish_pfas %>%
+  rowwise() %>%
+  mutate(
+    CompositeSex = names(sort(table(c_across(c(
+      `_Fish 1 Sex`,
+      `_Fish 2 Sex`,
+      `_Fish 3 Sex`,
+      `_Fish 4 Sex`,
+      `_Fish 5 Sex`
+    ))), decreasing = TRUE))[1]
+  ) %>%
+  ungroup() %>%
+  mutate(CompositeSex = trimws(CompositeSex)) %>%
+  filter(CompositeSex %in% c("F", "M"))
+
+# -----------------------------
+# 2. Create sample-level dataset (correct unit of analysis)
+# -----------------------------
+sample_level <- df2 %>%
+  group_by(FieldSampNum, CompositeSex) %>%
+  summarize(
+    TotalPFAS = sum(Result_num, na.rm = TRUE),
+    MeanLength = first(`Fish Avg Length (mm)`),
+    MeanWeight = first(`Fish Avg Weight (g)`),
+    .groups = "drop"
+  )
+
+# -----------------------------
+# 3. Correct Wilcoxon test (ONLY at sample level)
+# -----------------------------
+wilcox.test(TotalPFAS ~ CompositeSex,
+            data = sample_level,
+            exact = FALSE)
+```
+
+
+
+#Does fish avg length and weight predict pfas result
+
+```{r}
+
+
+# Determine Total PFAS for each composite sample
+composite_totals_length <- fish_pfas %>%
+  group_by(FieldSampNum, `Fish Avg Length (mm)` ) %>%
+  summarize(
+    TotalPFAS = sum(Result_num, na.rm = TRUE),
+    .groups = "drop"
+  )
+ggplot(composite_totals_length,
+       aes(x = `Fish Avg Length (mm)`, y = TotalPFAS)) +
+  geom_point(size = 3, alpha = 0.8) +
+ #add a trend line
+   geom_smooth(method = "lm", se = TRUE, color = "blue") +
+  scale_y_log10() +
+  labs(
+    title = "Total PFAS vs Average Fish Length",
+    x = "Average Fish Length (mm)",
+    y = "Total PFAS (ng/g, log scale)")
+```
+
+
+#plot sex and total PFAS
+```{r}
+library(ggplot2)
+
+ggplot(sample_level, aes(x = CompositeSex, y = TotalPFAS, fill = CompositeSex)) +
+  geom_boxplot(alpha = 0.7, outlier.alpha = 0.6) +
+  scale_fill_manual(values = c("F" = "steelblue", "M" = "tomato")) +
+  labs(
+    title = "Total PFAS by Composite Fish Sex",
+    x = "Composite Sex",
+    y = "Total PFAS (ng/g)"
+  ) +
+  theme_minimal() +
+  scale_y_log10()
+```
+Scatter plot
+
+```{r}
+ggplot(sample_level, aes(x = CompositeSex, y = TotalPFAS, color = CompositeSex)) +
+  geom_jitter(width = 0.2, alpha = 0.7, size = 3) +
+  scale_color_manual(values = c("F" = "steelblue", "M" = "tomato")) +
+  labs(
+    title = "Total PFAS by Composite Fish Sex",
+    x = "Composite Sex",
+    y = "Total PFAS (ng/g)"
+  ) +
+scale_y_log10()
+```
+
+
+
+
+does species predict result?
+```{r}
+library(dplyr)
+library(ggplot2)
+
+# -----------------------------
+# 1. Add species into sample-level dataset
+# -----------------------------
+sample_level <- df2 %>%
+  group_by(FieldSampNum, CompositeSex, `Species (for fish)`) %>%
+  summarize(
+    TotalPFAS = sum(Result_num, na.rm = TRUE),
+    MeanLength = first(`Fish Avg Length (mm)`),
+    MeanWeight = first(`Fish Avg Weight (g)`),
+    .groups = "drop"
+  )
+
+# -----------------------------
+# 2. Boxplot: Species vs Total PFAS
+# -----------------------------
+ggplot(sample_level,
+       aes(x = `Species (for fish)`, y = TotalPFAS, fill = `Species (for fish)`)) +
+  geom_boxplot(alpha = 0.7, outlier.alpha = 0.6) +
+  labs(
+    title = "Total PFAS by Fish Species",
+    x = "Species",
+    y = "Total PFAS (ng/g)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# -----------------------------
+# 3. Statistical test (Kruskal-Wallis for 3+ groups)
+# -----------------------------
+kruskal.test(TotalPFAS ~ `Species (for fish)`, data = sample_level)
+```
+
+Does waterbody predict totalpfas
+
+```{r}
+library(dplyr)
+library(ggplot2)
+
+# -----------------------------
+# 1. Ensure Waterbody is in sample-level dataset
+# -----------------------------
+sample_level <- df2 %>%
+  group_by(FieldSampNum, CompositeSex, `Species (for fish)`, Waterbody) %>%
+  summarize(
+    TotalPFAS = sum(Result_num, na.rm = TRUE),
+    MeanLength = first(`Fish Avg Length (mm)`),
+    MeanWeight = first(`Fish Avg Weight (g)`),
+    .groups = "drop"
+  )
+
+# -----------------------------
+# 2. Boxplot: Waterbody vs Total PFAS
+# -----------------------------
+ggplot(sample_level,
+       aes(x = Waterbody, y = TotalPFAS, fill = Waterbody)) +
+  geom_boxplot(alpha = 0.7, outlier.alpha = 0.6) +
+  labs(
+    title = "Total PFAS by Waterbody",
+    x = "Waterbody",
+    y = "Total PFAS (ng/g)"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none"
+  )
+
+# -----------------------------
+# 3. Statistical test (Kruskal-Wallis for multiple waterbodies)
+# -----------------------------
+kruskal.test(TotalPFAS ~ Waterbody, data = sample_level)
+```
+
+
+
+
+including data cleaning, data exploration and visualization, any insights gained, and your modeling approach. At least two different models or algorithms must be used, with at least one being more advanced than linear or logistic regression for prediction problems.
+
+#sET UP MODELS
+Results
+#Does fish avg length and weight predict pfas result
+does sex predict result
+does species predict result?
+maybe-does water pfas level predict result 
+
+A results section that presents the modeling results and discusses the model performance.
+Regularization with penalty term lambda
+linear/logistic regression for predictions problems
+
+
+A conclusion section that gives a brief summary of the report, its potential impact, its limitations, and future work.
+A references section that lists sources for datasets and/or other resources used, if applicable.
+```{r}
+#think about how to display <MDL
+data <- FT_Data %>%
+  mutate(
+    Result = as.numeric(ifelse(Result == "<MDL", MDL, Result))
+  )
+
+data
+
+print(FT_Data)
+
+```
+
